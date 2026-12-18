@@ -1,0 +1,91 @@
+{
+  "shipment_id": "VBC-IMP-2026-001",
+  "importer": {
+    "company_name": "CONG TY TNHH XNK MAU VBC",
+    "tax_code": "0100000000",
+    "address": "Khu Cong Nghiep Mau, Ha Noi, Viet Nam"
+  },
+  "exporter": {
+    "company_name": "SHENZHEN SAMPLE MACHINERY CO., LTD",
+    "country": "CN"
+  },
+  "exchange_rate_vnd": 25400,
+  "incoterm": "FOB",
+  "freight_foreign": 1200,
+  "insurance_foreign": 150,
+  "documents": {
+    "commercial_invoice": {
+      "number": "INV-2026-8801",
+      "date": "2026-04-02",
+      "currency": "USD",
+      "incoterm": "FOB",
+      "total_amount": 25000,
+      "issuer_name": "SHENZHEN SAMPLE MACHINERY CO., LTD"
+    },
+    "packing_list": {
+      "number": "PL-2026-8801",
+      "total_packages": 40,
+      "package_unit": "CTN",
+      "gross_weight_kg": 4850.5,
+      "net_weight_kg": 4520.0
+    },
+    "bill_of_lading": {
+      "number": "COSU6399001122",
+      "on_board_date": "2026-04-05",
+      "pol": "SHENZHEN",
+      "pod": "HAIPHONG",
+      "total_packages": 40,
+      "package_unit": "CTN",
+      "gross_weight_kg": 4850.5,
+      "freight_term": "FREIGHT COLLECT"
+    },
+    "certificate_of_origin": {
+      "present": true,
+      "form": "Form E",
+      "number": "E264403000123",
+      "issue_date": "2026-04-07",
+      "origin_criterion": "RVC 45%",
+      "third_party_invoicing": false,
+      "third_party_company": "",
+      "issued_retroactively": false,
+      "total_packages": 40,
+      "gross_weight_kg": 4850.5,
+      "invoice_number_ref": "INV-2026-8801",
+      "invoice_date_ref": "2026-04-02"
+    }
+  },
+  "items": [
+    {
+      "line_no": 1,
+      "hs_code": "84798930",
+      "co_hs_code": "84798930",
+      "description": "May dong goi tu dong dung cho day chuyen cong nghiep (hang moi 100%)",
+      "quantity": 2,
+      "unit": "PCE",
+      "packages": 25,
+      "gross_weight_kg": 3200.5,
+      "net_weight_kg": 2980.0,
+      "fob_value_foreign": 18000,
+      "mfn_rate_pct": 15.0,
+      "co_rate_pct": 0.0,
+      "excise_rate_pct": 0.0,
+      "vat_rate_pct": 10.0
+    },
+    {
+      "line_no": 2,
+      "hs_code": "85015219",
+      "co_hs_code": "85015219",
+      "description": "Dong co dien xoay chieu ba pha cong suat 3.7kW (hang moi 100%)",
+      "quantity": 10,
+      "unit": "PCE",
+      "packages": 15,
+      "gross_weight_kg": 1650.0,
+      "net_weight_kg": 1540.0,
+      "fob_value_foreign": 7000,
+      "mfn_rate_pct": 10.0,
+      "co_rate_pct": 0.0,
+      "excise_rate_pct": 0.0,
+      "vat_rate_pct": 10.0
+    }
+  ]
+}

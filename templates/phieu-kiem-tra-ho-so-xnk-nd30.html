@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Phiếu Kiểm Tra Hồ Sơ Xuất Nhập Khẩu Trước Truyền Tờ Khai VNACCS</title>
+  <style>
+    @page { size: A4; margin: 18mm 18mm 18mm 25mm; }
+    body {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 13pt;
+      line-height: 1.45;
+      color: #111;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .header-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+    .header-left, .header-right {
+      width: 48%;
+      text-align: center;
+    }
+    .bold { font-weight: bold; }
+    .upper { text-transform: uppercase; }
+    .underline { text-decoration: underline; }
+    h1 {
+      text-align: center;
+      font-size: 15pt;
+      margin: 14px 0 4px 0;
+      text-transform: uppercase;
+    }
+    .subtitle {
+      text-align: center;
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 12pt;
+    }
+    th, td {
+      border: 1px solid #222;
+      padding: 6px 8px;
+      vertical-align: top;
+    }
+    th {
+      background-color: #f2f4f7;
+      text-align: center;
+      font-weight: bold;
+    }
+    .num { text-align: right; }
+    .center { text-align: center; }
+    .sign-grid {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 26px;
+    }
+    .sign-box {
+      width: 45%;
+      text-align: center;
+    }
+    .sign-space { height: 72px; }
+  </style>
+</head>
+<body>
+  <div class="header-grid">
+    <div class="header-left">
+      <div class="bold upper">{{COMPANY_NAME}}</div>
+      <div>MST: {{TAX_CODE}}</div>
+      <div>Số: {{DOC_NUMBER}}/PKT-XNK</div>
+    </div>
+    <div class="header-right">
+      <div class="bold upper">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+      <div class="bold underline">Độc lập - Tự do - Hạnh phúc</div>
+      <div style="margin-top: 6px; font-style: italic;">Hà Nội, ngày {{DAY}} tháng {{MONTH}} năm {{YEAR}}</div>
+    </div>
+  </div>
+
+  <h1>PHIẾU KIỂM TRA ĐỐI SOÁT HỒ SƠ HẢI QUAN</h1>
+  <div class="subtitle">(Phục vụ kiểm tra nội bộ trước khi truyền tờ khai VNACCS/VCIS)</div>
+
+  <p><span class="bold">Mã lô hàng:</span> {{SHIPMENT_ID}} | <span class="bold">Điều kiện giao hàng:</span> {{INCOTERM}} | <span class="bold">Tỷ giá tính thuế:</span> {{EXCHANGE_RATE}} VNĐ</p>
+  <p><span class="bold">Bộ chứng từ đối soát:</span> Invoice số {{INVOICE_NO}}, Packing List số {{PL_NO}}, Vận đơn số {{BL_NO}}, C/O số {{CO_NO}} ({{CO_FORM}}).</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 6%;">STT</th>
+        <th style="width: 34%;">Hạng mục kiểm tra</th>
+        <th style="width: 20%;">Kết quả</th>
+        <th style="width: 40%;">Chi tiết đối chiếu</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="center">1</td>
+        <td>Số lượng kiện (Invoice / PL / B/L / C/O)</td>
+        <td class="center">{{PKG_STATUS}}</td>
+        <td>{{PKG_DETAIL}}</td>
+      </tr>
+      <tr>
+        <td class="center">2</td>
+        <td>Trọng lượng Gross Weight &amp; Net Weight</td>
+        <td class="center">{{WEIGHT_STATUS}}</td>
+        <td>{{WEIGHT_DETAIL}}</td>
+      </tr>
+      <tr>
+        <td class="center">3</td>
+        <td>Điều kiện Incoterms 2020 &amp; Cước phí B/L</td>
+        <td class="center">{{INCOTERM_STATUS}}</td>
+        <td>{{INCOTERM_DETAIL}}</td>
+      </tr>
+      <tr>
+        <td class="center">4</td>
+        <td>Mã HS &amp; Tính hợp lệ C/O ưu đãi</td>
+        <td class="center">{{CO_STATUS}}</td>
+        <td>{{CO_DETAIL}}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="bold">Tổng hợp nghĩa vụ thuế dự kiến (VNĐ):</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Trị giá CIF (VNĐ)</th>
+        <th>Thuế NK (MFN)</th>
+        <th>Thuế NK (Theo C/O)</th>
+        <th>Thuế TTĐB</th>
+        <th>Thuế VAT</th>
+        <th>Tiết kiệm nhờ C/O</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="num">{{CIF_VND}}</td>
+        <td class="num">{{MFN_DUTY_VND}}</td>
+        <td class="num">{{CO_DUTY_VND}}</td>
+        <td class="num">{{EXCISE_VND}}</td>
+        <td class="num">{{VAT_VND}}</td>
+        <td class="num bold">{{SAVINGS_VND}}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p><span class="bold">Kết luận:</span> {{OVERALL_CONCLUSION}}</p>
+
+  <div class="sign-grid">
+    <div class="sign-box">
+      <div class="bold">NHÂN VIÊN CHỨNG TỪ XNK</div>
+      <div style="font-style: italic;">(Ký, ghi rõ họ tên)</div>
+      <div class="sign-space"></div>
+      <div>{{PREPARED_BY}}</div>
+    </div>
+    <div class="sign-box">
+      <div class="bold">TRƯỞNG BỘ PHẬN XUẤT NHẬP KHẨU</div>
+      <div style="font-style: italic;">(Ký, duyệt truyền VNACCS)</div>
+      <div class="sign-space"></div>
+      <div>{{APPROVED_BY}}</div>
+    </div>
+  </div>
+</body>
+</html>

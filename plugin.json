@@ -1,0 +1,11 @@
+{
+  "name": "vn-customs-vnaccs-hs-auditor",
+  "version": "1.0.0",
+  "description": "Công cụ đối soát chứng từ xuất nhập khẩu VNACCS/VCIS, quy đổi trị giá CIF Incoterms 2020, kiểm tra hợp lệ C/O và tính thuế nhập khẩu, TTĐB, VAT.",
+  "author": "VBC",
+  "license": "MIT",
+  "icon": "assets/icon.svg",
+  "skills": [
+    "skills/vn-customs-vnaccs-hs-auditor/SKILL.md"
+  ]
+}
